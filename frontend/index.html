@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ID OCR — Text Extractor</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ── Noise overlay ── -->
+  <div class="noise"></div>
+
+  <!-- ── Header ── -->
+  <header>
+    <div class="logo">
+      <span class="logo-bracket">[</span>OCR<span class="logo-bracket">]</span>
+    </div>
+    <p class="tagline">ID Text Extraction Engine · EasyOCR + OpenCV</p>
+  </header>
+
+  <main>
+
+    <!-- ── Upload zone ── -->
+    <section class="upload-section" id="uploadSection">
+      <div
+        class="drop-zone"
+        id="dropZone"
+        role="button"
+        tabindex="0"
+        aria-label="Upload ID image"
+      >
+        <div class="drop-inner">
+          <svg class="drop-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="1" y="1" width="46" height="46" rx="3" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M24 32V16M24 16L18 22M24 16L30 22" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M14 36h20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <p class="drop-label">Drop ID image here</p>
+          <p class="drop-sub">or</p>
+          <label class="btn-upload" for="fileInput">Choose File</label>
+          <input type="file" id="fileInput" accept="image/jpeg,image/png" hidden />
+          <p class="drop-formats">JPG · PNG · Max 10 MB</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Preview + Results ── -->
+    <section class="workspace" id="workspace" hidden>
+
+      <!-- Left: image preview -->
+      <div class="panel panel-preview">
+        <h2 class="panel-title">
+          <span class="panel-num">01</span> Preview
+        </h2>
+        <div class="img-frame">
+          <img id="previewImg" src="" alt="Uploaded ID preview" />
+        </div>
+        <button class="btn-reset" id="resetBtn">↩ Upload another</button>
+      </div>
+
+      <!-- Right: results -->
+      <div class="panel panel-results">
+        <h2 class="panel-title">
+          <span class="panel-num">02</span> Extracted Text
+        </h2>
+
+        <!-- Loading state -->
+        <div class="loader" id="loader" hidden>
+          <div class="loader-bar"></div>
+          <p class="loader-text">Processing image…</p>
+        </div>
+
+        <!-- Error state -->
+        <div class="error-box" id="errorBox" hidden>
+          <p id="errorMsg"></p>
+        </div>
+
+        <!-- Results -->
+        <div id="results" hidden>
+          <div class="full-text-wrap">
+            <label class="field-label">FULL TEXT</label>
+            <div class="full-text" id="fullText"></div>
+            <button class="btn-copy" id="copyBtn" title="Copy to clipboard">
+              <svg viewBox="0 0 20 20" fill="none"><rect x="7" y="7" width="10" height="11" rx="1.5" stroke="currentColor" stroke-width="1.4"/><path d="M13 7V5.5A1.5 1.5 0 0 0 11.5 4h-7A1.5 1.5 0 0 0 3 5.5v8A1.5 1.5 0 0 0 4.5 15H6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+              Copy
+            </button>
+          </div>
+
+          <div class="meta-row">
+            <span class="meta-pill" id="detectionCount"></span>
+            <span class="meta-pill" id="processingTime"></span>
+            <span class="meta-pill" id="filteredCount"></span>
+          </div>
+
+          <div class="detections-wrap">
+            <label class="field-label">DETECTIONS <span class="field-sub">(sorted top → bottom)</span></label>
+            <div class="detections-list" id="detectionsList"></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ── API docs footer ── -->
+  <footer>
+    <details class="api-docs">
+      <summary>API Integration ↗</summary>
+      <div class="api-body">
+        <p class="api-intro">Use the endpoint from any website:</p>
+        <pre><code id="apiExample"></code></pre>
+      </div>
+    </details>
+    <p class="footer-copy">EasyOCR · OpenCV · FastAPI</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
